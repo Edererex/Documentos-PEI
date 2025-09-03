@@ -303,6 +303,11 @@ class Application(tk.Tk):
             self.after(0, lambda: self.generate_button.config(state=tk.NORMAL))
 
     def fill_table(self, table, params):
+        # Bug fix: Skip filling the table if essential parameters are missing to avoid a crash.
+        if not params.get('Aula') or not params.get('Quantidade de Aulas'):
+            print(f"Aviso: Pulando tabela por falta de parâmetros 'Aula' ou 'Quantidade de Aulas': {params}")
+            return
+
         # Função para preencher uma tabela específica com base nos parâmetros fornecidos
         word_headers = [cell.text.strip() for cell in table.rows[0].cells]
         column_mapping = {}
